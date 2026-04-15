@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>آلة حاسبة EL MAHRAD - إصدار احترافي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0b1120 0%, #0a0f1c 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Cairo', system-ui, -apple-system, sans-serif;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* خلفية متحركة خلف الآلة (اختياري) */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(245,175,25,0.08) 0%, rgba(0,0,0,0) 70%);
+            animation: rotateBg 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotateBg {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* الحاوية الرئيسية للآلة الحاسبة */
+        .calculator {
+            background: rgba(10, 20, 30, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 2;
+            position: relative;
+        }
+
+        /* رأس الآلة الحاسبة مع الاسم المتحرك */
+        .brand {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .brand h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-family: 'Segoe UI', 'Poppins', monospace;
+            background: linear-gradient(135deg, #f5af19, #f12711, #f5af19, #ff6a00);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 4s ease infinite, subtleGlow 2s ease-in-out infinite, floatText 3s ease-in-out infinite;
+            display: inline-block;
+            text-shadow: 0 0 5px rgba(245, 175, 25, 0.3);
+            transition: transform 0.2s;
+            cursor: default;
+        }
+
+        /* تأثيرات حركية متعددة */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes subtleGlow {
+            0% { text-shadow: 0 0 5px rgba(245, 175, 25, 0.2); filter: brightness(1); }
+            50% { text-shadow: 0 0 20px rgba(245, 175, 25, 0.8), 0 0 5px #f12711; filter: brightness(1.1); }
+            100% { text-shadow: 0 0 5px rgba(245, 175, 25, 0.2); filter: brightness(1); }
+        }
+
+        @keyframes floatText {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* تأثير عند hover لزيادة الاحترافية */
+        .brand h1:hover {
+            animation: gradientShift 1s ease infinite, pulseGlow 0.8s ease infinite, floatText 0.5s ease;
+            cursor: pointer;
+            letter-spacing: 4px;
+            transition: letter-spacing 0.2s;
+        }
+
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 5px gold; }
+            100% { text-shadow: 0 0 25px #ff7e05, 0 0 10px #f5af19; }
+        }
+
+        /* إضافة خط متحرك أسفل الاسم */
+        .brand::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #f5af19, #f12711, #f5af19, transparent);
+            margin: 8px auto 0;
+            border-radius: 2px;
+            animation: lineMove 2.5s ease-in-out infinite;
+        }
+
+        @keyframes lineMove {
+            0% { width: 50px; opacity: 0.4; }
+            50% { width: 120px; opacity: 1; background-position: right; }
+            100% { width: 50px; opacity: 0.4; }
+        }
+
+        .brand p {
+            font-size: 0.7rem;
+            color: #aac8ff;
+            letter-spacing: 2px;
+            margin-top: 8px;
+            font-weight: 300;
+            animation: fadePulse 3s infinite;
+        }
+
+        @keyframes fadePulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; text-shadow: 0 0 2px #f5af19; }
+        }
+
+        /* شاشة العرض */
+        .display {
+            background: #000000aa;
+            background: linear-gradient(145deg, #0a0f1a, #03060c);
+            border-radius: 2rem;
+            padding: 1rem;
+            margin-bottom: 1.8rem;
+            box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid #2a3a55;
+        }
+
+        #expression {
+            background: transparent;
+            width: 100%;
+            border: none;
+            text-align: right;
+            font-size: 1.4rem;
+            color: #bbd4ff;
+            font-family: 'Courier New', monospace;
+            padding: 0.3rem 0.5rem;
+            outline: none;
+            font-weight: 500;
+            letter-spacing: 1px;
+            direction: ltr;
+        }
+
+        #result {
+            background: transparent;
+            width: 100%;
+            border: none;
+            text-align: right;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #f5f9ff;
+            font-family: 'Courier New', monospace;
+            padding: 0.3rem 0.5rem;
+            outline: none;
+            direction: ltr;
+        }
+
+        /* شبكة الأزرار */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            background: #1e2a3a;
+            border: none;
+            padding: 1rem 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-radius: 1.8rem;
+            color: #ecf0f1;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 #0f141c;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0f141c;
+        }
+
+        /* أزرار العمليات */
+        .operator {
+            background: #c4450c;
+            color: white;
+            box-shadow: 0 5px 0 #6e2800;
+        }
+
+        .equal {
+            background: #2b7a4b;
+            box-shadow: 0 5px 0 #144d2e;
+            font-size: 1.8rem;
+        }
+
+        .clear {
+            background: #8b2c2c;
+            box-shadow: 0 5px 0 #541717;
+        }
+
+        .function {
+            background: #2c3e66;
+            box-shadow: 0 5px 0 #151f36;
+        }
+
+        .number {
+            background: #1e2f3f;
+            box-shadow: 0 5px 0 #0f1820;
+        }
+
+        button:focus {
+            outline: none;
+        }
+
+        /* تحسين للأجهزة الصغيرة */
+        @media (max-width: 450px) {
+            .calculator {
+                padding: 1rem;
+            }
+            button {
+                padding: 0.8rem 0;
+                font-size: 1.3rem;
+            }
+            #result {
+                font-size: 1.9rem;
+            }
+            .brand h1 {
+                font-size: 1.8rem;
+            }
+            .buttons {
+                gap: 8px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.65rem;
+            color: #6c8fb0;
+            animation: fadePulse 4s infinite;
+        }
+    </style>
+</head>
+<body>
+<div class="calculator">
+    <div class="brand">
+        <h1>⚡ EL MAHRAD ⚡</h1>
+        <p>premium dynamic computing</p>
+    </div>
+
+    <div class="display">
+        <input type="text" id="expression" readonly placeholder="0" value="">
+        <input type="text" id="result" readonly placeholder="0" value="0">
+    </div>
+
+    <div class="buttons">
+        <!-- الصف الأول -->
+        <button class="clear function" data-action="clear">AC</button>
+        <button class="function" data-action="backspace">⌫</button>
+        <button class="operator" data-op="/">÷</button>
+        <button class="operator" data-op="*">×</button>
+
+        <!-- الصف الثاني -->
+        <button class="number" data-num="7">7</button>
+        <button class="number" data-num="8">8</button>
+        <button class="number" data-num="9">9</button>
+        <button class="operator" data-op="-">−</button>
+
+        <!-- الصف الثالث -->
+        <button class="number" data-num="4">4</button>
+        <button class="number" data-num="5">5</button>
+        <button class="number" data-num="6">6</button>
+        <button class="operator" data-op="+">+</button>
+
+        <!-- الصف الرابع -->
+        <button class="number" data-num="1">1</button>
+        <button class="number" data-num="2">2</button>
+        <button class="number" data-num="3">3</button>
+        <button class="equal" data-action="equal">=</button>
+
+        <!-- الصف الخامس -->
+        <button class="number" data-num="0">0</button>
+        <button class="number" data-num=".">.</button>
+        <button class="function" data-action="percent">%</button>
+        <button class="function" data-action="plusminus">+/−</button>
+    </div>
+    <footer>EL MAHRAD · next‑gen calculator</footer>
+</div>
+
+<script>
+    // آلة حاسبة EL MAHRAD - المنطق الكامل مع تحسينات
+    (function(){
+        // عناصر الشاشة
+        const expressionInput = document.getElementById('expression');
+        const resultInput = document.getElementById('result');
+
+        // الحالة الداخلية
+        let currentExpression = "";
+        let currentResult = "0";
+        let waitingForOperand = false;
+        let justCalculated = false;
+
+        function updateDisplay() {
+            expressionInput.value = currentExpression || "";
+            resultInput.value = currentResult;
+        }
+
+        function allClear() {
+            currentExpression = "";
+            currentResult = "0";
+            waitingForOperand = false;
+            justCalculated = false;
+            updateDisplay();
+        }
+
+        function backspace() {
+            if (justCalculated) {
+                allClear();
+                return;
+            }
+            if (!waitingForOperand && currentResult.length > 0) {
+                let newRes = currentResult.slice(0, -1);
+                if (newRes === "" || newRes === "-") newRes = "0";
+                currentResult = newRes;
+                if (currentExpression.endsWith(currentResult + "")) {
+                    let exprParts = currentExpression.split(/([+\-*/])/);
+                    if (exprParts.length > 0) {
+                        exprParts[exprParts.length-1] = currentResult;
+                        currentExpression = exprParts.join('');
+                    } else {
+                        currentExpression = currentResult;
+                    }
+                } else {
+                    if (currentExpression !== "") {
+                        let lastChar = currentExpression.slice(-1);
+                        if (isOperator(lastChar)) {
+                            // لا نمسح العملية
+                        } else {
+                            let newExpr = currentExpression.slice(0, -1);
+                            if (newExpr === "") newExpr = currentResult;
+                            else if (isOperator(newExpr.slice(-1))) newExpr = newExpr + currentResult;
+                            else {
+                                let parts = newExpr.split(/([+\-*/])/);
+                                if(parts.length) parts[parts.length-1] = currentResult;
+                                newExpr = parts.join('');
+                            }
+                            currentExpression = newExpr;
+                        }
+                    } else {
+                        currentExpression = currentResult;
+                    }
+                }
+                if (currentResult === "0" && currentExpression === "") currentExpression = "";
+                updateDisplay();
+            } else if (waitingForOperand && currentExpression.length > 0) {
+                let trimmed = currentExpression.slice(0, -1);
+                if (trimmed === "") {
+                    allClear();
+                } else {
+                    currentExpression = trimmed;
+                    waitingForOperand = false;
+                    evaluateExpressionAndSetResult(false);
+                }
+                updateDisplay();
+            } else {
+                if(currentExpression !== "") {
+                    currentExpression = "";
+                    currentResult = "0";
+                    waitingForOperand = false;
+                    updateDisplay();
+                }
+            }
+            justCalculated = false;
+        }
+
+        function isOperator(char) {
+            return char === '+' || char === '-' || char === '*' || char === '/';
+        }
+
+        function computeSafe(expression) {
+            if (!expression.trim()) return "0";
+            try {
+                let expr = expression.replace(/×/g, '*').replace(/÷/g, '/');
+                if (/[^0-9+\-*/().\s]/g.test(expr)) throw new Error("Invalid chars");
+                const compute = new Function('return (' + expr + ')');
+                let raw = compute();
+                if (isNaN(raw) || !isFinite(raw)) throw new Error("Math Error");
+                let rounded = Math.round(raw * 100000000) / 100000000;
+                return rounded.toString();
+            } catch (e) {
+                return "خطأ";
+            }
+        }
+
+        function evaluateExpressionAndSetResult(updateExpressionFlag = false) {
+            if (!currentExpression || currentExpression.trim() === "") {
+                currentResult = "0";
+                updateDisplay();
+                return "0";
+            }
+            let res = computeSafe(currentExpression);
+            if (res === "خطأ") {
+                currentResult = "خطأ";
+                updateDisplay();
+                return "خطأ";
+            }
+            currentResult = res;
+            if (updateExpressionFlag) {
+                currentExpression = currentResult;
+                waitingForOperand = true;
+                justCalculated = true;
+            }
+            updateDisplay();
+            return res;
+        }
+
+        function inputNumber(num) {
+            if (justCalculated) {
+                allClear();
+                justCalculated = false;
+            }
+            if (waitingForOperand) {
+                currentResult = "0";
+                waitingForOperand = false;
+            }
+            if (num === '.') {
+                if (currentResult.includes('.')) return;
+                if (currentResult === "" || currentResult === "0") {
+                    currentResult = "0.";
+                } else {
+                    currentResult += '.';
+                }
+            } else {
+                if (currentResult === "0" && !currentResult.includes('.')) {
+                    currentResult = num;
+                } else {
+                    currentResult += num;
+                }
+            }
+            if (currentExpression === "" || isOperator(currentExpression.slice(-1))) {
+                currentExpression += currentResult;
+            } else {
+                let parts = currentExpression.split(/([+\-*/])/);
+                if (parts.length) {
+                    parts[parts.length-1] = currentResult;
+                    currentExpression = parts.join('');
+                } else {
+                    currentExpression = currentResult;
+                }
+            }
+            updateDisplay();
+        }
+
+        function inputOperator(op) {
+            if (justCalculated) {
+                currentExpression = currentResult;
+                waitingForOperand = false;
+                justCalculated = false;
+            }
+            if (currentExpression === "" && currentResult !== "0") {
+                currentExpression = currentResult;
+            }
+            if (currentResult === "خطأ") {
+                allClear();
+                return;
+            }
+            let lastChar = currentExpression.slice(-1);
+            if (isOperator(lastChar)) {
+                currentExpression = currentExpression.slice(0, -1) + op;
+                updateDisplay();
+                return;
+            }
+            currentExpression += op;
+            waitingForOperand = true;
+            let tempRes = computeSafe(currentExpression);
+            if (tempRes !== "خطأ") {
+                currentResult = tempRes;
+            } else {
+                currentResult = "";
+            }
+            updateDisplay();
+        }
+
+        function computeEqual() {
+            if (currentExpression === "" || currentResult === "خطأ") {
+                if(currentResult === "خطأ") allClear();
+                return;
+            }
+            let finalRes = computeSafe(currentExpression);
+            if (finalRes === "خطأ") {
+                currentResult = "خطأ";
+                currentExpression = "";
+                updateDisplay();
+                return;
+            }
+            currentResult = finalRes;
+            currentExpression = currentResult;
+            waitingForOperand = true;
+            justCalculated = true;
+            updateDisplay();
+        }
+
+        function percent() {
+            if (justCalculated) allClear();
+            let val = parseFloat(currentResult);
+            if (isNaN(val)) {
+                allClear();
+                return;
+            }
+            let percentVal = val / 100;
+            currentResult = percentVal.toString();
+            if (currentExpression !== "" && !isOperator(currentExpression.slice(-1))) {
+                let parts = currentExpression.split(/([+\-*/])/);
+                if (parts.length) {
+                    parts[parts.length-1] = currentResult;
+                    currentExpression = parts.join('');
+                } else {
+                    currentExpression = currentResult;
+                }
+            } else {
+                currentExpression = currentResult;
+            }
+            waitingForOperand = false;
+            updateDisplay();
+        }
+
+        function plusMinus() {
+            if (justCalculated) allClear();
+            let currentVal = parseFloat(currentResult);
+            if (isNaN(currentVal)) {
+                allClear();
+                return;
+            }
+            let newVal = (-currentVal).toString();
+            currentResult = newVal;
+            if (currentExpression !== "" && !isOperator(currentExpression.slice(-1))) {
+                let parts = currentExpression.split(/([+\-*/])/);
+                if (parts.length) {
+                    parts[parts.length-1] = currentResult;
+                    currentExpression = parts.join('');
+                } else {
+                    currentExpression = currentResult;
+                }
+            } else {
+                currentExpression = currentResult;
+            }
+            updateDisplay();
+        }
+
+        function bindEvents() {
+            document.querySelectorAll('.number').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    let num = btn.getAttribute('data-num');
+                    if (num) inputNumber(num);
+                });
+            });
+            document.querySelectorAll('.operator').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    let op = btn.getAttribute('data-op');
+                    if (op) {
+                        if (op === '×') op = '*';
+                        if (op === '÷') op = '/';
+                        inputOperator(op);
+                    }
+                });
+            });
+            const clearBtn = document.querySelector('[data-action="clear"]');
+            if (clearBtn) clearBtn.addEventListener('click', () => allClear());
+            const backBtn = document.querySelector('[data-action="backspace"]');
+            if (backBtn) backBtn.addEventListener('click', () => backspace());
+            const equalBtn = document.querySelector('[data-action="equal"]');
+            if (equalBtn) equalBtn.addEventListener('click', () => computeEqual());
+            const percentBtn = document.querySelector('[data-action="percent"]');
+            if (percentBtn) percentBtn.addEventListener('click', () => percent());
+            const pmBtn = document.querySelector('[data-action="plusminus"]');
+            if (pmBtn) pmBtn.addEventListener('click', () => plusMinus());
+
+            window.addEventListener('keydown', (e) => {
+                const key = e.key;
+                if (key >= '0' && key <= '9') inputNumber(key);
+                else if (key === '.') inputNumber('.');
+                else if (key === '+' || key === '-' || key === '*' || key === '/') {
+                    inputOperator(key);
+                }
+                else if (key === 'Enter' || key === '=') computeEqual();
+                else if (key === 'Backspace') backspace();
+                else if (key === 'Escape') allClear();
+                else if (key === '%') percent();
+            });
+        }
+
+        function init() {
+            allClear();
+            bindEvents();
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>
